@@ -1,0 +1,37 @@
+{\rtf1\ansi\ansicpg1252\cocoartf2639
+\cocoatextscaling0\cocoaplatform0{\fonttbl\f0\fswiss\fcharset0 Helvetica;}
+{\colortbl;\red255\green255\blue255;}
+{\*\expandedcolortbl;;}
+\paperw11900\paperh16840\margl1440\margr1440\vieww11520\viewh8400\viewkind0
+\pard\tx566\tx1133\tx1700\tx2267\tx2834\tx3401\tx3968\tx4535\tx5102\tx5669\tx6236\tx6803\pardirnatural\partightenfactor0
+
+\f0\fs24 \cf0 The scripts here take the final output of "Preprocessing 1" and are run in the following order:\
+\
+1. Load_Save_Data\
+2. spectral_power_analysis\
+\
+1. This script creates a struct with the data from all participants for eyes closed and open conditions separately. Output of this script is used in the next one.\
+\
+2. This script takes the pre-processed data and applies alpha-power analysis, using the MATLAB function pwelch with the following parameters:\
+\
+*srate = sampling rate of the EEG signal = 250 Hz*\
+NOVERLAP = []; %amount of overlap between windows\
+NFFT = srate; %number of discrete Fourier transform (DFT) points\
+WINDOW = srate; %Size of Hamming Window\
+[spectra,freqs] = pwelch(dataset(ch,:),WINDOW*2,NOVERLAP, NFFT, srate);\
+\
+From the spectra produces, the script extracts these wavebands of interest:\
+- delta = 1-4 Hz\
+- theta = 4-8 Hz\
+- beta = 13-30 Hz\
+- gamma = 30-80 Hz\
+\
+- Alpha1 = 8-13 Hz\
+- Alpha2 = 7.5-12.5 Hz\
+- Alpha3 = 7.5-10 Hz\
+- Alpha4 = 10-12.5 Hz\
+- Alpha5 (referred to in the script as lowAlpha) = 8-10 Hz\
+- Alpha6 (referred to in the the script as highAlpha) = 10-13 Hz\
+\
+Finally, the log mean power is calculated for all intervals\
+*The power analysis is done for each subject, condition and channel separately.}
